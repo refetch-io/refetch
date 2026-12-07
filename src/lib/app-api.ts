@@ -1,7 +1,10 @@
 import { z } from 'zod'
 import type { ActionResult } from '@/lib/types'
-import { LIMITS } from '@/lib/constants'
+import { FEED_MAX_PAGES, LIMITS } from '@/lib/constants'
+import { MUTE_KINDS, type MuteKind } from '@/lib/mutes'
+import { REPORT_NOTE_MAX, REPORT_REASON_VALUES } from '@/lib/reports'
 import { isHttpUrl, isValidId } from '@/lib/url'
+import { isBotUser } from '@/lib/utils'
 
 /*
  * The JSON API the mobile and desktop apps call (`/api/app/*`). The apps sign
@@ -41,6 +44,44 @@ export const submitInput = z.object({
   comment: z.string().trim().max(LIMITS.submissionNoteMax).optional(),
 })
 
+/** A person: an account id, or the Scout bot. */
+export const userIdParam = z
+  .string()
+  .min(1)
+  .max(64)
+  .refine((value) => isValidId(value) || isBotUser(value), 'Invalid user')
+
+/** A channel id, as in `channels.json`. */
+export const channelIdParam = z.string().regex(/^[a-z0-9-]{1,64}$/, 'Invalid channel')
+
+/** `?page=` on list routes; query strings arrive as text. */
+export const pageInput = z.object({
+  page: z.coerce.number().int().min(1).max(FEED_MAX_PAGES).default(1),
+})
+
+export const visitorsInput = z.object({ range: z.enum(['24h', '30d', '1y']).default('24h') })
+
+export const peopleSearchInput = z.object({ q: z.string().trim().max(64).default('') })
+
+export const saveInput = z.object({ postId: id })
+
+export const notificationsInput = z.object({ before: id.optional() })
+
+export const readNotificationsInput = z.object({ ids: z.array(id).max(100).optional() })
+
+export const muteInput = z.object({
+  kind: z.enum(MUTE_KINDS as [MuteKind, ...Array<MuteKind>]),
+  value: z.string().trim().min(1).max(300),
+  muted: z.boolean().default(true),
+})
+
+export const reportInput = z.object({
+  resourceType: z.enum(['post', 'comment']),
+  resourceId: id,
+  reason: z.enum(REPORT_REASON_VALUES),
+  note: z.string().trim().max(REPORT_NOTE_MAX).optional(),
+})
+
 /**
  * Header the apps send their Appwrite JWT in. Not `Authorization`: on Appwrite
  * Cloud the edge executor overwrites that header with its own
@@ -75,6 +116,10 @@ export function statusForFailure(code: string | undefined): number {
       return 429
     case 'duplicate':
       return 409
+    case 'forbidden':
+      return 403
+    case 'not_found':
+      return 404
     default:
       return 400
   }
