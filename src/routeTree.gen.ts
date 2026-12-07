@@ -49,8 +49,15 @@ import { Route as AppTopicsIndexRouteImport } from './routes/_app/topics.index'
 import { Route as AppTopicsTopicKeyRouteImport } from './routes/_app/topics.$topicKey'
 import { Route as AppUsersUserIdRouteImport } from './routes/_app/users.$userId'
 import { Route as ApiAppCommentsRouteImport } from './routes/api/app.comments'
+import { Route as ApiAppMutesRouteImport } from './routes/api/app.mutes'
+import { Route as ApiAppNotificationsRouteImport } from './routes/api/app.notifications'
+import { Route as ApiAppPeopleRouteImport } from './routes/api/app.people'
+import { Route as ApiAppReportsRouteImport } from './routes/api/app.reports'
+import { Route as ApiAppSavesRouteImport } from './routes/api/app.saves'
 import { Route as ApiAppSessionRouteImport } from './routes/api/app.session'
+import { Route as ApiAppStatsRouteImport } from './routes/api/app.stats'
 import { Route as ApiAppSubmitRouteImport } from './routes/api/app.submit'
+import { Route as ApiAppVerifiedRouteImport } from './routes/api/app.verified'
 import { Route as ApiAppVoteRouteImport } from './routes/api/app.vote'
 import { Route as ApiAppVotesRouteImport } from './routes/api/app.votes'
 import { Route as ApiDigestPreviewRouteImport } from './routes/api/digest.preview'
@@ -58,8 +65,22 @@ import { Route as AppUsersUserIdIndexRouteImport } from './routes/_app/users.$us
 import { Route as AppUsersUserIdCommentsRouteImport } from './routes/_app/users.$userId.comments'
 import { Route as AppUsersUserIdFollowersRouteImport } from './routes/_app/users.$userId.followers'
 import { Route as AppUsersUserIdFollowingRouteImport } from './routes/_app/users.$userId.following'
+import { Route as ApiAppChannelsJoinedRouteImport } from './routes/api/app.channels.joined'
 import { Route as ApiAppCommentsIdRouteImport } from './routes/api/app.comments.$id'
+import { Route as ApiAppFeedFollowingRouteImport } from './routes/api/app.feed.following'
+import { Route as ApiAppFollowsUserIdRouteImport } from './routes/api/app.follows.$userId'
+import { Route as ApiAppInsightsLiveRouteImport } from './routes/api/app.insights.live'
+import { Route as ApiAppInsightsTodayRouteImport } from './routes/api/app.insights.today'
+import { Route as ApiAppInsightsVisitorsRouteImport } from './routes/api/app.insights.visitors'
+import { Route as ApiAppNotificationsCountRouteImport } from './routes/api/app.notifications.count'
+import { Route as ApiAppNotificationsReadRouteImport } from './routes/api/app.notifications.read'
+import { Route as ApiAppProfilesIdRouteImport } from './routes/api/app.profiles.$id'
+import { Route as ApiAppSavesPostIdRouteImport } from './routes/api/app.saves.$postId'
+import { Route as ApiAppSavesIdsRouteImport } from './routes/api/app.saves.ids'
 import { Route as ApiOgThreadIdRouteImport } from './routes/api/og/thread.$id'
+import { Route as ApiAppChannelsIdJoinRouteImport } from './routes/api/app.channels.$id.join'
+import { Route as ApiAppProfilesIdFollowersRouteImport } from './routes/api/app.profiles.$id.followers'
+import { Route as ApiAppProfilesIdFollowingRouteImport } from './routes/api/app.profiles.$id.following'
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
@@ -260,14 +281,49 @@ const ApiAppCommentsRoute = ApiAppCommentsRouteImport.update({
   path: '/api/app/comments',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAppMutesRoute = ApiAppMutesRouteImport.update({
+  id: '/api/app/mutes',
+  path: '/api/app/mutes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAppNotificationsRoute = ApiAppNotificationsRouteImport.update({
+  id: '/api/app/notifications',
+  path: '/api/app/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAppPeopleRoute = ApiAppPeopleRouteImport.update({
+  id: '/api/app/people',
+  path: '/api/app/people',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAppReportsRoute = ApiAppReportsRouteImport.update({
+  id: '/api/app/reports',
+  path: '/api/app/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAppSavesRoute = ApiAppSavesRouteImport.update({
+  id: '/api/app/saves',
+  path: '/api/app/saves',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAppSessionRoute = ApiAppSessionRouteImport.update({
   id: '/api/app/session',
   path: '/api/app/session',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAppStatsRoute = ApiAppStatsRouteImport.update({
+  id: '/api/app/stats',
+  path: '/api/app/stats',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAppSubmitRoute = ApiAppSubmitRouteImport.update({
   id: '/api/app/submit',
   path: '/api/app/submit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAppVerifiedRoute = ApiAppVerifiedRouteImport.update({
+  id: '/api/app/verified',
+  path: '/api/app/verified',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAppVoteRoute = ApiAppVoteRouteImport.update({
@@ -305,16 +361,89 @@ const AppUsersUserIdFollowingRoute = AppUsersUserIdFollowingRouteImport.update({
   path: '/following',
   getParentRoute: () => AppUsersUserIdRoute,
 } as any)
+const ApiAppChannelsJoinedRoute = ApiAppChannelsJoinedRouteImport.update({
+  id: '/api/app/channels/joined',
+  path: '/api/app/channels/joined',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAppCommentsIdRoute = ApiAppCommentsIdRouteImport.update({
   id: '/$id',
   path: '/$id',
   getParentRoute: () => ApiAppCommentsRoute,
+} as any)
+const ApiAppFeedFollowingRoute = ApiAppFeedFollowingRouteImport.update({
+  id: '/api/app/feed/following',
+  path: '/api/app/feed/following',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAppFollowsUserIdRoute = ApiAppFollowsUserIdRouteImport.update({
+  id: '/api/app/follows/$userId',
+  path: '/api/app/follows/$userId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAppInsightsLiveRoute = ApiAppInsightsLiveRouteImport.update({
+  id: '/api/app/insights/live',
+  path: '/api/app/insights/live',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAppInsightsTodayRoute = ApiAppInsightsTodayRouteImport.update({
+  id: '/api/app/insights/today',
+  path: '/api/app/insights/today',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAppInsightsVisitorsRoute = ApiAppInsightsVisitorsRouteImport.update({
+  id: '/api/app/insights/visitors',
+  path: '/api/app/insights/visitors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAppNotificationsCountRoute =
+  ApiAppNotificationsCountRouteImport.update({
+    id: '/count',
+    path: '/count',
+    getParentRoute: () => ApiAppNotificationsRoute,
+  } as any)
+const ApiAppNotificationsReadRoute = ApiAppNotificationsReadRouteImport.update({
+  id: '/read',
+  path: '/read',
+  getParentRoute: () => ApiAppNotificationsRoute,
+} as any)
+const ApiAppProfilesIdRoute = ApiAppProfilesIdRouteImport.update({
+  id: '/api/app/profiles/$id',
+  path: '/api/app/profiles/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAppSavesPostIdRoute = ApiAppSavesPostIdRouteImport.update({
+  id: '/$postId',
+  path: '/$postId',
+  getParentRoute: () => ApiAppSavesRoute,
+} as any)
+const ApiAppSavesIdsRoute = ApiAppSavesIdsRouteImport.update({
+  id: '/ids',
+  path: '/ids',
+  getParentRoute: () => ApiAppSavesRoute,
 } as any)
 const ApiOgThreadIdRoute = ApiOgThreadIdRouteImport.update({
   id: '/api/og/thread/$id',
   path: '/api/og/thread/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAppChannelsIdJoinRoute = ApiAppChannelsIdJoinRouteImport.update({
+  id: '/api/app/channels/$id/join',
+  path: '/api/app/channels/$id/join',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAppProfilesIdFollowersRoute =
+  ApiAppProfilesIdFollowersRouteImport.update({
+    id: '/followers',
+    path: '/followers',
+    getParentRoute: () => ApiAppProfilesIdRoute,
+  } as any)
+const ApiAppProfilesIdFollowingRoute =
+  ApiAppProfilesIdFollowingRouteImport.update({
+    id: '/following',
+    path: '/following',
+    getParentRoute: () => ApiAppProfilesIdRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
@@ -351,8 +480,15 @@ export interface FileRoutesByFullPath {
   '/topics/$topicKey': typeof AppTopicsTopicKeyRoute
   '/users/$userId': typeof AppUsersUserIdRouteWithChildren
   '/api/app/comments': typeof ApiAppCommentsRouteWithChildren
+  '/api/app/mutes': typeof ApiAppMutesRoute
+  '/api/app/notifications': typeof ApiAppNotificationsRouteWithChildren
+  '/api/app/people': typeof ApiAppPeopleRoute
+  '/api/app/reports': typeof ApiAppReportsRoute
+  '/api/app/saves': typeof ApiAppSavesRouteWithChildren
   '/api/app/session': typeof ApiAppSessionRoute
+  '/api/app/stats': typeof ApiAppStatsRoute
   '/api/app/submit': typeof ApiAppSubmitRoute
+  '/api/app/verified': typeof ApiAppVerifiedRoute
   '/api/app/vote': typeof ApiAppVoteRoute
   '/api/app/votes': typeof ApiAppVotesRoute
   '/api/digest/preview': typeof ApiDigestPreviewRoute
@@ -363,9 +499,23 @@ export interface FileRoutesByFullPath {
   '/users/$userId/comments': typeof AppUsersUserIdCommentsRoute
   '/users/$userId/followers': typeof AppUsersUserIdFollowersRoute
   '/users/$userId/following': typeof AppUsersUserIdFollowingRoute
+  '/api/app/channels/joined': typeof ApiAppChannelsJoinedRoute
   '/api/app/comments/$id': typeof ApiAppCommentsIdRoute
+  '/api/app/feed/following': typeof ApiAppFeedFollowingRoute
+  '/api/app/follows/$userId': typeof ApiAppFollowsUserIdRoute
+  '/api/app/insights/live': typeof ApiAppInsightsLiveRoute
+  '/api/app/insights/today': typeof ApiAppInsightsTodayRoute
+  '/api/app/insights/visitors': typeof ApiAppInsightsVisitorsRoute
+  '/api/app/notifications/count': typeof ApiAppNotificationsCountRoute
+  '/api/app/notifications/read': typeof ApiAppNotificationsReadRoute
+  '/api/app/profiles/$id': typeof ApiAppProfilesIdRouteWithChildren
+  '/api/app/saves/$postId': typeof ApiAppSavesPostIdRoute
+  '/api/app/saves/ids': typeof ApiAppSavesIdsRoute
   '/api/og/thread/$id': typeof ApiOgThreadIdRoute
   '/users/$userId/': typeof AppUsersUserIdIndexRoute
+  '/api/app/channels/$id/join': typeof ApiAppChannelsIdJoinRoute
+  '/api/app/profiles/$id/followers': typeof ApiAppProfilesIdFollowersRoute
+  '/api/app/profiles/$id/following': typeof ApiAppProfilesIdFollowingRoute
 }
 export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
@@ -400,8 +550,15 @@ export interface FileRoutesByTo {
   '/threads/$threadId': typeof AppThreadsThreadIdRoute
   '/topics/$topicKey': typeof AppTopicsTopicKeyRoute
   '/api/app/comments': typeof ApiAppCommentsRouteWithChildren
+  '/api/app/mutes': typeof ApiAppMutesRoute
+  '/api/app/notifications': typeof ApiAppNotificationsRouteWithChildren
+  '/api/app/people': typeof ApiAppPeopleRoute
+  '/api/app/reports': typeof ApiAppReportsRoute
+  '/api/app/saves': typeof ApiAppSavesRouteWithChildren
   '/api/app/session': typeof ApiAppSessionRoute
+  '/api/app/stats': typeof ApiAppStatsRoute
   '/api/app/submit': typeof ApiAppSubmitRoute
+  '/api/app/verified': typeof ApiAppVerifiedRoute
   '/api/app/vote': typeof ApiAppVoteRoute
   '/api/app/votes': typeof ApiAppVotesRoute
   '/api/digest/preview': typeof ApiDigestPreviewRoute
@@ -412,9 +569,23 @@ export interface FileRoutesByTo {
   '/users/$userId/comments': typeof AppUsersUserIdCommentsRoute
   '/users/$userId/followers': typeof AppUsersUserIdFollowersRoute
   '/users/$userId/following': typeof AppUsersUserIdFollowingRoute
+  '/api/app/channels/joined': typeof ApiAppChannelsJoinedRoute
   '/api/app/comments/$id': typeof ApiAppCommentsIdRoute
+  '/api/app/feed/following': typeof ApiAppFeedFollowingRoute
+  '/api/app/follows/$userId': typeof ApiAppFollowsUserIdRoute
+  '/api/app/insights/live': typeof ApiAppInsightsLiveRoute
+  '/api/app/insights/today': typeof ApiAppInsightsTodayRoute
+  '/api/app/insights/visitors': typeof ApiAppInsightsVisitorsRoute
+  '/api/app/notifications/count': typeof ApiAppNotificationsCountRoute
+  '/api/app/notifications/read': typeof ApiAppNotificationsReadRoute
+  '/api/app/profiles/$id': typeof ApiAppProfilesIdRouteWithChildren
+  '/api/app/saves/$postId': typeof ApiAppSavesPostIdRoute
+  '/api/app/saves/ids': typeof ApiAppSavesIdsRoute
   '/api/og/thread/$id': typeof ApiOgThreadIdRoute
   '/users/$userId': typeof AppUsersUserIdIndexRoute
+  '/api/app/channels/$id/join': typeof ApiAppChannelsIdJoinRoute
+  '/api/app/profiles/$id/followers': typeof ApiAppProfilesIdFollowersRoute
+  '/api/app/profiles/$id/following': typeof ApiAppProfilesIdFollowingRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -454,8 +625,15 @@ export interface FileRoutesById {
   '/_app/topics/$topicKey': typeof AppTopicsTopicKeyRoute
   '/_app/users/$userId': typeof AppUsersUserIdRouteWithChildren
   '/api/app/comments': typeof ApiAppCommentsRouteWithChildren
+  '/api/app/mutes': typeof ApiAppMutesRoute
+  '/api/app/notifications': typeof ApiAppNotificationsRouteWithChildren
+  '/api/app/people': typeof ApiAppPeopleRoute
+  '/api/app/reports': typeof ApiAppReportsRoute
+  '/api/app/saves': typeof ApiAppSavesRouteWithChildren
   '/api/app/session': typeof ApiAppSessionRoute
+  '/api/app/stats': typeof ApiAppStatsRoute
   '/api/app/submit': typeof ApiAppSubmitRoute
+  '/api/app/verified': typeof ApiAppVerifiedRoute
   '/api/app/vote': typeof ApiAppVoteRoute
   '/api/app/votes': typeof ApiAppVotesRoute
   '/api/digest/preview': typeof ApiDigestPreviewRoute
@@ -466,9 +644,23 @@ export interface FileRoutesById {
   '/_app/users/$userId/comments': typeof AppUsersUserIdCommentsRoute
   '/_app/users/$userId/followers': typeof AppUsersUserIdFollowersRoute
   '/_app/users/$userId/following': typeof AppUsersUserIdFollowingRoute
+  '/api/app/channels/joined': typeof ApiAppChannelsJoinedRoute
   '/api/app/comments/$id': typeof ApiAppCommentsIdRoute
+  '/api/app/feed/following': typeof ApiAppFeedFollowingRoute
+  '/api/app/follows/$userId': typeof ApiAppFollowsUserIdRoute
+  '/api/app/insights/live': typeof ApiAppInsightsLiveRoute
+  '/api/app/insights/today': typeof ApiAppInsightsTodayRoute
+  '/api/app/insights/visitors': typeof ApiAppInsightsVisitorsRoute
+  '/api/app/notifications/count': typeof ApiAppNotificationsCountRoute
+  '/api/app/notifications/read': typeof ApiAppNotificationsReadRoute
+  '/api/app/profiles/$id': typeof ApiAppProfilesIdRouteWithChildren
+  '/api/app/saves/$postId': typeof ApiAppSavesPostIdRoute
+  '/api/app/saves/ids': typeof ApiAppSavesIdsRoute
   '/api/og/thread/$id': typeof ApiOgThreadIdRoute
   '/_app/users/$userId/': typeof AppUsersUserIdIndexRoute
+  '/api/app/channels/$id/join': typeof ApiAppChannelsIdJoinRoute
+  '/api/app/profiles/$id/followers': typeof ApiAppProfilesIdFollowersRoute
+  '/api/app/profiles/$id/following': typeof ApiAppProfilesIdFollowingRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -507,8 +699,15 @@ export interface FileRouteTypes {
     | '/topics/$topicKey'
     | '/users/$userId'
     | '/api/app/comments'
+    | '/api/app/mutes'
+    | '/api/app/notifications'
+    | '/api/app/people'
+    | '/api/app/reports'
+    | '/api/app/saves'
     | '/api/app/session'
+    | '/api/app/stats'
     | '/api/app/submit'
+    | '/api/app/verified'
     | '/api/app/vote'
     | '/api/app/votes'
     | '/api/digest/preview'
@@ -519,9 +718,23 @@ export interface FileRouteTypes {
     | '/users/$userId/comments'
     | '/users/$userId/followers'
     | '/users/$userId/following'
+    | '/api/app/channels/joined'
     | '/api/app/comments/$id'
+    | '/api/app/feed/following'
+    | '/api/app/follows/$userId'
+    | '/api/app/insights/live'
+    | '/api/app/insights/today'
+    | '/api/app/insights/visitors'
+    | '/api/app/notifications/count'
+    | '/api/app/notifications/read'
+    | '/api/app/profiles/$id'
+    | '/api/app/saves/$postId'
+    | '/api/app/saves/ids'
     | '/api/og/thread/$id'
     | '/users/$userId/'
+    | '/api/app/channels/$id/join'
+    | '/api/app/profiles/$id/followers'
+    | '/api/app/profiles/$id/following'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -556,8 +769,15 @@ export interface FileRouteTypes {
     | '/threads/$threadId'
     | '/topics/$topicKey'
     | '/api/app/comments'
+    | '/api/app/mutes'
+    | '/api/app/notifications'
+    | '/api/app/people'
+    | '/api/app/reports'
+    | '/api/app/saves'
     | '/api/app/session'
+    | '/api/app/stats'
     | '/api/app/submit'
+    | '/api/app/verified'
     | '/api/app/vote'
     | '/api/app/votes'
     | '/api/digest/preview'
@@ -568,9 +788,23 @@ export interface FileRouteTypes {
     | '/users/$userId/comments'
     | '/users/$userId/followers'
     | '/users/$userId/following'
+    | '/api/app/channels/joined'
     | '/api/app/comments/$id'
+    | '/api/app/feed/following'
+    | '/api/app/follows/$userId'
+    | '/api/app/insights/live'
+    | '/api/app/insights/today'
+    | '/api/app/insights/visitors'
+    | '/api/app/notifications/count'
+    | '/api/app/notifications/read'
+    | '/api/app/profiles/$id'
+    | '/api/app/saves/$postId'
+    | '/api/app/saves/ids'
     | '/api/og/thread/$id'
     | '/users/$userId'
+    | '/api/app/channels/$id/join'
+    | '/api/app/profiles/$id/followers'
+    | '/api/app/profiles/$id/following'
   id:
     | '__root__'
     | '/_app'
@@ -609,8 +843,15 @@ export interface FileRouteTypes {
     | '/_app/topics/$topicKey'
     | '/_app/users/$userId'
     | '/api/app/comments'
+    | '/api/app/mutes'
+    | '/api/app/notifications'
+    | '/api/app/people'
+    | '/api/app/reports'
+    | '/api/app/saves'
     | '/api/app/session'
+    | '/api/app/stats'
     | '/api/app/submit'
+    | '/api/app/verified'
     | '/api/app/vote'
     | '/api/app/votes'
     | '/api/digest/preview'
@@ -621,9 +862,23 @@ export interface FileRouteTypes {
     | '/_app/users/$userId/comments'
     | '/_app/users/$userId/followers'
     | '/_app/users/$userId/following'
+    | '/api/app/channels/joined'
     | '/api/app/comments/$id'
+    | '/api/app/feed/following'
+    | '/api/app/follows/$userId'
+    | '/api/app/insights/live'
+    | '/api/app/insights/today'
+    | '/api/app/insights/visitors'
+    | '/api/app/notifications/count'
+    | '/api/app/notifications/read'
+    | '/api/app/profiles/$id'
+    | '/api/app/saves/$postId'
+    | '/api/app/saves/ids'
     | '/api/og/thread/$id'
     | '/_app/users/$userId/'
+    | '/api/app/channels/$id/join'
+    | '/api/app/profiles/$id/followers'
+    | '/api/app/profiles/$id/following'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -639,11 +894,26 @@ export interface RootRouteChildren {
   SitemapsFileRoute: typeof SitemapsFileRoute
   USplatRoute: typeof USplatRoute
   ApiAppCommentsRoute: typeof ApiAppCommentsRouteWithChildren
+  ApiAppMutesRoute: typeof ApiAppMutesRoute
+  ApiAppNotificationsRoute: typeof ApiAppNotificationsRouteWithChildren
+  ApiAppPeopleRoute: typeof ApiAppPeopleRoute
+  ApiAppReportsRoute: typeof ApiAppReportsRoute
+  ApiAppSavesRoute: typeof ApiAppSavesRouteWithChildren
   ApiAppSessionRoute: typeof ApiAppSessionRoute
+  ApiAppStatsRoute: typeof ApiAppStatsRoute
   ApiAppSubmitRoute: typeof ApiAppSubmitRoute
+  ApiAppVerifiedRoute: typeof ApiAppVerifiedRoute
   ApiAppVoteRoute: typeof ApiAppVoteRoute
   ApiAppVotesRoute: typeof ApiAppVotesRoute
+  ApiAppChannelsJoinedRoute: typeof ApiAppChannelsJoinedRoute
+  ApiAppFeedFollowingRoute: typeof ApiAppFeedFollowingRoute
+  ApiAppFollowsUserIdRoute: typeof ApiAppFollowsUserIdRoute
+  ApiAppInsightsLiveRoute: typeof ApiAppInsightsLiveRoute
+  ApiAppInsightsTodayRoute: typeof ApiAppInsightsTodayRoute
+  ApiAppInsightsVisitorsRoute: typeof ApiAppInsightsVisitorsRoute
+  ApiAppProfilesIdRoute: typeof ApiAppProfilesIdRouteWithChildren
   ApiOgThreadIdRoute: typeof ApiOgThreadIdRoute
+  ApiAppChannelsIdJoinRoute: typeof ApiAppChannelsIdJoinRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -928,6 +1198,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAppCommentsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/app/mutes': {
+      id: '/api/app/mutes'
+      path: '/api/app/mutes'
+      fullPath: '/api/app/mutes'
+      preLoaderRoute: typeof ApiAppMutesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/app/notifications': {
+      id: '/api/app/notifications'
+      path: '/api/app/notifications'
+      fullPath: '/api/app/notifications'
+      preLoaderRoute: typeof ApiAppNotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/app/people': {
+      id: '/api/app/people'
+      path: '/api/app/people'
+      fullPath: '/api/app/people'
+      preLoaderRoute: typeof ApiAppPeopleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/app/reports': {
+      id: '/api/app/reports'
+      path: '/api/app/reports'
+      fullPath: '/api/app/reports'
+      preLoaderRoute: typeof ApiAppReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/app/saves': {
+      id: '/api/app/saves'
+      path: '/api/app/saves'
+      fullPath: '/api/app/saves'
+      preLoaderRoute: typeof ApiAppSavesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/app/session': {
       id: '/api/app/session'
       path: '/api/app/session'
@@ -935,11 +1240,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAppSessionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/app/stats': {
+      id: '/api/app/stats'
+      path: '/api/app/stats'
+      fullPath: '/api/app/stats'
+      preLoaderRoute: typeof ApiAppStatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/app/submit': {
       id: '/api/app/submit'
       path: '/api/app/submit'
       fullPath: '/api/app/submit'
       preLoaderRoute: typeof ApiAppSubmitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/app/verified': {
+      id: '/api/app/verified'
+      path: '/api/app/verified'
+      fullPath: '/api/app/verified'
+      preLoaderRoute: typeof ApiAppVerifiedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/app/vote': {
@@ -991,6 +1310,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppUsersUserIdFollowingRouteImport
       parentRoute: typeof AppUsersUserIdRoute
     }
+    '/api/app/channels/joined': {
+      id: '/api/app/channels/joined'
+      path: '/api/app/channels/joined'
+      fullPath: '/api/app/channels/joined'
+      preLoaderRoute: typeof ApiAppChannelsJoinedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/app/comments/$id': {
       id: '/api/app/comments/$id'
       path: '/$id'
@@ -998,12 +1324,103 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAppCommentsIdRouteImport
       parentRoute: typeof ApiAppCommentsRoute
     }
+    '/api/app/feed/following': {
+      id: '/api/app/feed/following'
+      path: '/api/app/feed/following'
+      fullPath: '/api/app/feed/following'
+      preLoaderRoute: typeof ApiAppFeedFollowingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/app/follows/$userId': {
+      id: '/api/app/follows/$userId'
+      path: '/api/app/follows/$userId'
+      fullPath: '/api/app/follows/$userId'
+      preLoaderRoute: typeof ApiAppFollowsUserIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/app/insights/live': {
+      id: '/api/app/insights/live'
+      path: '/api/app/insights/live'
+      fullPath: '/api/app/insights/live'
+      preLoaderRoute: typeof ApiAppInsightsLiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/app/insights/today': {
+      id: '/api/app/insights/today'
+      path: '/api/app/insights/today'
+      fullPath: '/api/app/insights/today'
+      preLoaderRoute: typeof ApiAppInsightsTodayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/app/insights/visitors': {
+      id: '/api/app/insights/visitors'
+      path: '/api/app/insights/visitors'
+      fullPath: '/api/app/insights/visitors'
+      preLoaderRoute: typeof ApiAppInsightsVisitorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/app/notifications/count': {
+      id: '/api/app/notifications/count'
+      path: '/count'
+      fullPath: '/api/app/notifications/count'
+      preLoaderRoute: typeof ApiAppNotificationsCountRouteImport
+      parentRoute: typeof ApiAppNotificationsRoute
+    }
+    '/api/app/notifications/read': {
+      id: '/api/app/notifications/read'
+      path: '/read'
+      fullPath: '/api/app/notifications/read'
+      preLoaderRoute: typeof ApiAppNotificationsReadRouteImport
+      parentRoute: typeof ApiAppNotificationsRoute
+    }
+    '/api/app/profiles/$id': {
+      id: '/api/app/profiles/$id'
+      path: '/api/app/profiles/$id'
+      fullPath: '/api/app/profiles/$id'
+      preLoaderRoute: typeof ApiAppProfilesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/app/saves/$postId': {
+      id: '/api/app/saves/$postId'
+      path: '/$postId'
+      fullPath: '/api/app/saves/$postId'
+      preLoaderRoute: typeof ApiAppSavesPostIdRouteImport
+      parentRoute: typeof ApiAppSavesRoute
+    }
+    '/api/app/saves/ids': {
+      id: '/api/app/saves/ids'
+      path: '/ids'
+      fullPath: '/api/app/saves/ids'
+      preLoaderRoute: typeof ApiAppSavesIdsRouteImport
+      parentRoute: typeof ApiAppSavesRoute
+    }
     '/api/og/thread/$id': {
       id: '/api/og/thread/$id'
       path: '/api/og/thread/$id'
       fullPath: '/api/og/thread/$id'
       preLoaderRoute: typeof ApiOgThreadIdRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/api/app/channels/$id/join': {
+      id: '/api/app/channels/$id/join'
+      path: '/api/app/channels/$id/join'
+      fullPath: '/api/app/channels/$id/join'
+      preLoaderRoute: typeof ApiAppChannelsIdJoinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/app/profiles/$id/followers': {
+      id: '/api/app/profiles/$id/followers'
+      path: '/followers'
+      fullPath: '/api/app/profiles/$id/followers'
+      preLoaderRoute: typeof ApiAppProfilesIdFollowersRouteImport
+      parentRoute: typeof ApiAppProfilesIdRoute
+    }
+    '/api/app/profiles/$id/following': {
+      id: '/api/app/profiles/$id/following'
+      path: '/following'
+      fullPath: '/api/app/profiles/$id/following'
+      preLoaderRoute: typeof ApiAppProfilesIdFollowingRouteImport
+      parentRoute: typeof ApiAppProfilesIdRoute
     }
   }
 }
@@ -1132,6 +1549,46 @@ const ApiAppCommentsRouteWithChildren = ApiAppCommentsRoute._addFileChildren(
   ApiAppCommentsRouteChildren,
 )
 
+interface ApiAppNotificationsRouteChildren {
+  ApiAppNotificationsCountRoute: typeof ApiAppNotificationsCountRoute
+  ApiAppNotificationsReadRoute: typeof ApiAppNotificationsReadRoute
+}
+
+const ApiAppNotificationsRouteChildren: ApiAppNotificationsRouteChildren = {
+  ApiAppNotificationsCountRoute: ApiAppNotificationsCountRoute,
+  ApiAppNotificationsReadRoute: ApiAppNotificationsReadRoute,
+}
+
+const ApiAppNotificationsRouteWithChildren =
+  ApiAppNotificationsRoute._addFileChildren(ApiAppNotificationsRouteChildren)
+
+interface ApiAppSavesRouteChildren {
+  ApiAppSavesPostIdRoute: typeof ApiAppSavesPostIdRoute
+  ApiAppSavesIdsRoute: typeof ApiAppSavesIdsRoute
+}
+
+const ApiAppSavesRouteChildren: ApiAppSavesRouteChildren = {
+  ApiAppSavesPostIdRoute: ApiAppSavesPostIdRoute,
+  ApiAppSavesIdsRoute: ApiAppSavesIdsRoute,
+}
+
+const ApiAppSavesRouteWithChildren = ApiAppSavesRoute._addFileChildren(
+  ApiAppSavesRouteChildren,
+)
+
+interface ApiAppProfilesIdRouteChildren {
+  ApiAppProfilesIdFollowersRoute: typeof ApiAppProfilesIdFollowersRoute
+  ApiAppProfilesIdFollowingRoute: typeof ApiAppProfilesIdFollowingRoute
+}
+
+const ApiAppProfilesIdRouteChildren: ApiAppProfilesIdRouteChildren = {
+  ApiAppProfilesIdFollowersRoute: ApiAppProfilesIdFollowersRoute,
+  ApiAppProfilesIdFollowingRoute: ApiAppProfilesIdFollowingRoute,
+}
+
+const ApiAppProfilesIdRouteWithChildren =
+  ApiAppProfilesIdRoute._addFileChildren(ApiAppProfilesIdRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   AppRoute: AppRouteWithChildren,
   AuthRoute: AuthRouteWithChildren,
@@ -1145,11 +1602,26 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapsFileRoute: SitemapsFileRoute,
   USplatRoute: USplatRoute,
   ApiAppCommentsRoute: ApiAppCommentsRouteWithChildren,
+  ApiAppMutesRoute: ApiAppMutesRoute,
+  ApiAppNotificationsRoute: ApiAppNotificationsRouteWithChildren,
+  ApiAppPeopleRoute: ApiAppPeopleRoute,
+  ApiAppReportsRoute: ApiAppReportsRoute,
+  ApiAppSavesRoute: ApiAppSavesRouteWithChildren,
   ApiAppSessionRoute: ApiAppSessionRoute,
+  ApiAppStatsRoute: ApiAppStatsRoute,
   ApiAppSubmitRoute: ApiAppSubmitRoute,
+  ApiAppVerifiedRoute: ApiAppVerifiedRoute,
   ApiAppVoteRoute: ApiAppVoteRoute,
   ApiAppVotesRoute: ApiAppVotesRoute,
+  ApiAppChannelsJoinedRoute: ApiAppChannelsJoinedRoute,
+  ApiAppFeedFollowingRoute: ApiAppFeedFollowingRoute,
+  ApiAppFollowsUserIdRoute: ApiAppFollowsUserIdRoute,
+  ApiAppInsightsLiveRoute: ApiAppInsightsLiveRoute,
+  ApiAppInsightsTodayRoute: ApiAppInsightsTodayRoute,
+  ApiAppInsightsVisitorsRoute: ApiAppInsightsVisitorsRoute,
+  ApiAppProfilesIdRoute: ApiAppProfilesIdRouteWithChildren,
   ApiOgThreadIdRoute: ApiOgThreadIdRoute,
+  ApiAppChannelsIdJoinRoute: ApiAppChannelsIdJoinRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
