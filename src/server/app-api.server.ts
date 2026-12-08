@@ -51,13 +51,14 @@ function json(status: number, body: unknown) {
 
 const UNAUTHORIZED = json(401, { error: 'Please sign in to continue.', code: 'unauthorized' })
 
-/** The input: the JSON body, or the query string for GET and DELETE. */
+/** The input: the JSON body (empty reads as `{}`), or the query string for GET and DELETE. */
 async function readInput(request: Request): Promise<{ raw: unknown } | Response> {
   if (request.method === 'GET' || request.method === 'DELETE') {
     return { raw: Object.fromEntries(new URL(request.url).searchParams) }
   }
   try {
-    return { raw: await request.json() }
+    const body = await request.text()
+    return { raw: body.trim() ? JSON.parse(body) : {} }
   } catch {
     return json(400, { error: 'Send a JSON body.' })
   }
