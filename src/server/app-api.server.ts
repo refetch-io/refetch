@@ -51,9 +51,43 @@ function json(status: number, body: unknown) {
 
 const UNAUTHORIZED = json(401, { error: 'Please sign in to continue.', code: 'unauthorized' })
 
+/** The input: the JSON body (empty reads as `{}`), or the query string for GET and DELETE. */
+async function readInput(request: Request): Promise<{ raw: unknown } | Response> {
+  if (request.method === 'GET' || request.method === 'DELETE') {
+    return { raw: Object.fromEntries(new URL(request.url).searchParams) }
+  }
+  try {
+    const body = await request.text()
+    return { raw: body.trim() ? JSON.parse(body) : {} }
+  } catch {
+    return json(400, { error: 'Send a JSON body.' })
+  }
+}
+
+async function run<S extends z.ZodType, U, T>(
+  request: Request,
+  schema: S,
+  appUser: U,
+  action: (input: z.infer<S>, appUser: U) => Promise<ActionResult<T>>,
+): Promise<Response> {
+  const input = await readInput(request)
+  if (input instanceof Response) return input
+  const parsed = schema.safeParse(input.raw)
+  if (!parsed.success) return json(400, { error: validationMessage(parsed.error) })
+
+  try {
+    const { status, body } = toAppResponse(await action(parsed.data, appUser))
+    return json(status, body)
+  } catch (error) {
+    console.error('[app-api]', new URL(request.url).pathname, error)
+    return json(500, { error: 'Something went wrong. Please try again.' })
+  }
+}
+
 /**
- * Authenticate, validate the JSON body against `schema`, run `action`, and
- * answer `{ data }` or `{ error, code? }` with a matching status.
+ * Authenticate, validate the input (JSON body, or query string for GET and
+ * DELETE) against `schema`, run `action`, and answer `{ data }` or
+ * `{ error, code? }` with a matching status.
  */
 export async function handleAppRequest<S extends z.ZodType, T>(
   request: Request,
@@ -64,23 +98,19 @@ export async function handleAppRequest<S extends z.ZodType, T>(
   if (!token) return UNAUTHORIZED.clone()
   const appUser = await verify(token)
   if (!appUser) return UNAUTHORIZED.clone()
+  return run(request, schema, appUser, action)
+}
 
-  let raw: unknown = {}
-  if (request.method !== 'GET' && request.method !== 'DELETE') {
-    try {
-      raw = await request.json()
-    } catch {
-      return json(400, { error: 'Send a JSON body.' })
-    }
-  }
-  const parsed = schema.safeParse(raw)
-  if (!parsed.success) return json(400, { error: validationMessage(parsed.error) })
-
-  try {
-    const { status, body } = toAppResponse(await action(parsed.data, appUser))
-    return json(status, body)
-  } catch (error) {
-    console.error('[app-api]', new URL(request.url).pathname, error)
-    return json(500, { error: 'Something went wrong. Please try again.' })
-  }
+/**
+ * For data the website shows signed-out visitors too: the JWT is optional, and
+ * a missing or expired one reads as signed out rather than failing.
+ */
+export async function handlePublicAppRequest<S extends z.ZodType, T>(
+  request: Request,
+  schema: S,
+  action: (input: z.infer<S>, appUser: AppUser | null) => Promise<ActionResult<T>>,
+): Promise<Response> {
+  const token = appToken(request.headers)
+  const appUser = token ? await verify(token) : null
+  return run(request, schema, appUser, action)
 }
